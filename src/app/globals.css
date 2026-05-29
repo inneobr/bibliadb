@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fs-verse: 1.125rem;
+  --ff-verse: Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+[data-font-size='sm'] { --fs-verse: 1rem; }
+[data-font-size='md'] { --fs-verse: 1.125rem; }
+[data-font-size='lg'] { --fs-verse: 1.375rem; }
+[data-font-size='xl'] { --fs-verse: 1.75rem; }
+
+[data-font-family='sans'] { --ff-verse: Inter, system-ui, sans-serif; }
+
+.verse-text {
+  font-size: var(--fs-verse);
+  font-family: var(--ff-verse);
+}
+
+body {
+  @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+  }
+  .dark * {
+    scrollbar-color: #27272a transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 0 0 8px 8px;
+  background: #f59e0b;
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
